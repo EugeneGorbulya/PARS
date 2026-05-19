@@ -17,15 +17,19 @@ async def clear_db():
         # Используем CASCADE, чтобы удалить зависимые записи.
         # alembic_version НЕ трогаем, чтобы сохранить структуру миграций.
         tables = [
-            "photo_embeddings", 
+            "photo_clip_embeddings",
+            "photo_embeddings",
             "flat_photos", 
-            "flat_poi_travel", 
-            "ratings", 
-            "flats", 
-            "profiles", 
-            "users", 
-            "pois", 
-            "model_snapshots"
+            "flat_poi_travel",
+            "profile_flat_score",
+            "pairwise_ratings",
+            "profile_metrics",
+            "ratings",
+            "flats",
+            "profiles",
+            "users",
+            "pois",
+            "model_snapshots",
         ]
         
         tables_str = ", ".join(tables)
@@ -75,10 +79,11 @@ async def clear_s3():
             print(f"❌ Ошибка S3: {e}")
 
 async def main():
-    print("=== ЗАПУСК ПОЛНОЙ ОЧИСТКИ СИСТЕМЫ ===")
-    await clear_db()
-    await clear_s3()
-    print("=== ГОТОВО ===")
+    # print("=== ЗАПУСК ПОЛНОЙ ОЧИСТКИ СИСТЕМЫ ===")
+    # await clear_db()
+    # await clear_s3()
+    # print("=== ГОТОВО ===")
+    pass
 
 if __name__ == "__main__":
     asyncio.run(main())
